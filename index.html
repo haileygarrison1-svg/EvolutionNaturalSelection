@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evolution &amp; Natural Selection | BIO102L</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #1a2f52;
+    --navy-light: #243a63;
+    --gold: #c9a84c;
+    --gold-light: #e2c47a;
+    --gold-pale: #f5e9c8;
+    --white: #ffffff;
+    --border: rgba(201,168,76,0.25);
+    --green: #27ae60;
+    --green-light: #82e0aa;
+    --teal: #16a085;
+    --teal-light: #76d7c4;
+    --orange: #e67e22;
+    --orange-light: #f0a85a;
+    --red: #e74c3c;
+    --red-light: #f1948a;
+    --purple: #8e44ad;
+    --purple-light: #bb8fce;
+    --blue: #2980b9;
+    --blue-light: #7fb3d3;
+    --black-fur: #2c2c2c;
+    --white-fur: #e8e8e8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+  }
+
+  .lab-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border-bottom: 2px solid var(--gold);
+    padding: 28px 40px 20px;
+  }
+
+  .lab-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+
+  .lab-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .lab-subtitle {
+    font-size: 13px;
+    color: var(--gold-light);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .lab-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .lab-meta-item {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .lab-meta-item span { color: var(--gold-light); }
+
+  .progress-bar-wrap {
+    background: var(--navy-light);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .progress-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    white-space: nowrap;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    transition: width 0.5s ease;
+    width: 25%;
+  }
+
+  .tab-nav {
+    background: var(--navy-mid);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    overflow-x: auto;
+    padding: 0 40px;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.45);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 14px 22px 12px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .tab-btn:hover { color: rgba(255,255,255,0.75); }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .tab-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    font-size: 10px;
+  }
+
+  .tab-btn.active .tab-num { background: var(--gold); color: var(--navy); }
+  .tab-btn.complete .tab-num { background: var(--green); color: white; }
+
+  .tab-content {
+    display: none;
+    padding: 36px 40px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .tab-content.active { display: block; }
+
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .section-intro {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+    max-width: 720px;
+    margin-bottom: 28px;
+  }
+
+  .card {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .callout {
+    background: rgba(201,168,76,0.08);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+  }
+
+  .callout strong { color: var(--gold-light); }
+
+  .notice {
+    background: rgba(22,160,133,0.1);
+    border-left: 3px solid var(--teal-light);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+  }
+
+  .warning {
+    background: rgba(231,76,60,0.08);
+    border-left: 3px solid var(--red-light);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+  }
+
+  /* GUPPY SIMULATION SCENARIOS */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .scenario-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .scenario-card:hover { background: rgba(201,168,76,0.07); border-color: rgba(201,168,76,0.4); }
+  .scenario-card.active { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+
+  .scenario-icon { font-size: 28px; margin-bottom: 8px; }
+
+  .scenario-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .scenario-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.4;
+  }
+
+  /* GUPPY VISUALIZATION */
+  .guppy-viz {
+    background: rgba(22,160,133,0.07);
+    border: 1px solid rgba(22,160,133,0.2);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 16px;
+    min-height: 120px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .guppy-pond {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .guppy {
+    font-size: 20px;
+    display: inline-block;
+    transition: all 0.4s;
+    cursor: default;
+    user-select: none;
+  }
+
+  .guppy.dead {
+    opacity: 0.15;
+    filter: grayscale(1);
+    transform: rotate(90deg);
+  }
+
+  .guppy-stats {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .guppy-stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    text-align: center;
+  }
+
+  .guppy-stat-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .guppy-stat-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .spot-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .spot-bar-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    min-width: 80px;
+  }
+
+  .spot-bar-track {
+    flex: 1;
+    height: 12px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .spot-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.6s ease;
+  }
+
+  .spot-bar-val {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-light);
+    min-width: 30px;
+    text-align: right;
+  }
+
+  .run-btn {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    border: none;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-right: 8px;
+  }
+
+  .run-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* HARDY WEINBERG */
+  .hw-equation-display {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+
+  .hw-eq-card {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    text-align: center;
+  }
+
+  .hw-eq-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .hw-eq-formula {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    font-family: 'Crimson Pro', serif;
+    margin-bottom: 8px;
+  }
+
+  .hw-eq-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.5;
+  }
+
+  .hw-eq-card .var-p { color: var(--blue-light); }
+  .hw-eq-card .var-q { color: var(--orange-light); }
+  .hw-eq-card .var-1 { color: var(--green-light); }
+
+  /* HW CALCULATOR */
+  .hw-calc-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hw-input-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .hw-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .hw-input-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .hw-input {
+    width: 120px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 8px 12px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .hw-input:focus { border-color: var(--gold); background: rgba(255,255,255,0.09); }
+  .hw-input.error { border-color: var(--red); }
+  .hw-input.valid { border-color: var(--green); }
+
+  .hw-calc-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border: none;
+    color: var(--navy);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 9px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    align-self: flex-end;
+  }
+
+  .hw-calc-btn:hover { opacity: 0.9; }
+
+  .hw-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .hw-result-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 12px 14px;
+    transition: all 0.3s;
+  }
+
+  .hw-result-card.highlight {
+    background: rgba(201,168,76,0.1);
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  .hw-result-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 6px;
+  }
+
+  .hw-result-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .hw-result-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 3px;
+  }
+
+  .hw-error-msg {
+    font-size: 12px;
+    color: var(--red-light);
+    margin-top: 6px;
+    min-height: 18px;
+  }
+
+  /* HW WORKED EXAMPLES */
+  .worked-example {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .we-header {
+    background: rgba(201,168,76,0.08);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .we-num {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .we-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    flex: 1;
+  }
+
+  .we-chevron {
+    font-size: 12px;
+    color: var(--gold);
+    transition: transform 0.2s;
+  }
+
+  .worked-example.open .we-chevron { transform: rotate(180deg); }
+
+  .we-body {
+    display: none;
+    padding: 16px 18px;
+  }
+
+  .worked-example.open .we-body { display: block; }
+
+  .step-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .step-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.6;
+  }
+
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 50%;
+    background: rgba(22,160,133,0.2);
+    border: 1px solid rgba(22,160,133,0.4);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--teal-light);
+    margin-top: 2px;
+  }
+
+  .math {
+    font-family: 'Crimson Pro', serif;
+    font-size: 15px;
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .answer-box {
+    display: inline-block;
+    background: rgba(39,174,96,0.15);
+    border: 1px solid rgba(39,174,96,0.4);
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-weight: 700;
+    color: var(--green-light);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  /* HW TABLE */
+  .hw-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 12px 0;
+  }
+
+  .hw-table th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hw-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.8);
+    vertical-align: middle;
+  }
+
+  .hw-table tr:last-child td { border-bottom: none; }
+
+  .fur-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .fur-badge.black { background: rgba(44,44,44,0.6); color: #aaa; border: 1px solid rgba(255,255,255,0.15); }
+  .fur-badge.white { background: rgba(232,232,232,0.1); color: #ddd; border: 1px solid rgba(232,232,232,0.25); }
+
+  .fur-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .fur-dot.black { background: #555; }
+  .fur-dot.white { background: #ddd; border: 1px solid rgba(255,255,255,0.3); }
+
+  .freq-fill-input {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 3px;
+    color: var(--gold-light);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 8px;
+    width: 80px;
+    outline: none;
+    text-align: center;
+  }
+
+  .freq-fill-input:focus { border-color: var(--gold); }
+  .freq-fill-input.correct { border-color: var(--green); background: rgba(39,174,96,0.1); color: var(--green-light); }
+  .freq-fill-input.incorrect { border-color: var(--red); background: rgba(231,76,60,0.08); color: var(--red-light); }
+
+  .check-table-btn {
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 10px;
+  }
+
+  .check-table-btn:hover { background: rgba(201,168,76,0.22); }
+
+  .table-feedback {
+    margin-top: 10px;
+    font-size: 12px;
+    min-height: 18px;
+  }
+
+  /* ASSUMPTIONS */
+  .assumption-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .assumption-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 6px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .assumption-item:hover { background: rgba(255,255,255,0.06); }
+
+  .assumption-item.selected {
+    background: rgba(231,76,60,0.1);
+    border-color: rgba(231,76,60,0.35);
+    color: var(--red-light);
+  }
+
+  .assumption-checkbox {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    margin-top: 2px;
+    transition: all 0.2s;
+  }
+
+  .assumption-item.selected .assumption-checkbox {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+  }
+
+  /* NAV */
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 10px 22px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+  }
+
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .btn-nav {
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .btn-nav:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+
+  /* INVESTIGATION */
+  .investigation-section { margin-bottom: 28px; }
+
+  .inv-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .question-block {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .question-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.35);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-top: 1px;
+  }
+
+  .pts-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2px 6px;
+    border-radius: 2px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .answer-area {
+    width: 100%;
+    min-height: 90px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 10px 14px;
+    resize: vertical;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .answer-area:focus {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .answer-area::placeholder { color: rgba(255,255,255,0.2); }
+
+  .export-box {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 24px;
+    margin-top: 28px;
+  }
+
+  .export-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .export-area {
+    width: 100%;
+    height: 180px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 10px 14px;
+    resize: none;
+    outline: none;
+    margin-bottom: 12px;
+  }
+
+  .export-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+  /* HW INTERACTIVE PROBLEMS */
+  .hw-problem {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+
+  .hw-problem-q {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .hw-work-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .hw-work-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    flex-wrap: wrap;
+  }
+
+  .hw-inline-input {
+    width: 90px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 3px;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 10px;
+    text-align: center;
+    outline: none;
+    transition: all 0.2s;
+  }
+
+  .hw-inline-input:focus { border-color: var(--gold); }
+  .hw-inline-input.correct { border-color: var(--green); background: rgba(39,174,96,0.1); color: var(--green-light); }
+  .hw-inline-input.wrong { border-color: var(--red); background: rgba(231,76,60,0.08); color: var(--red-light); }
+
+  .check-btn {
+    background: rgba(22,160,133,0.15);
+    border: 1px solid rgba(22,160,133,0.4);
+    color: var(--teal-light);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .check-btn:hover { background: rgba(22,160,133,0.25); }
+
+  .problem-feedback {
+    font-size: 12px;
+    min-height: 20px;
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .problem-feedback.correct { color: var(--green-light); }
+  .problem-feedback.wrong { color: var(--red-light); }
+
+  /* ALLELE FREQUENCY VIZ */
+  .allele-viz {
+    display: flex;
+    height: 32px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 10px 0;
+    transition: all 0.5s;
+  }
+
+  .allele-seg-p {
+    background: linear-gradient(90deg, #2980b9, #5dade2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    transition: width 0.5s ease;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .allele-seg-q {
+    background: linear-gradient(90deg, #e67e22, #f0a85a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    transition: width 0.5s ease;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  /* GUPPY SCENARIO RESULTS TABLE */
+  .scenario-results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 10px;
+  }
+
+  .scenario-results-table th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .scenario-results-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.7);
+    vertical-align: top;
+  }
+
+  .scenario-results-table tr:last-child td { border-bottom: none; }
+
+  .trend-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .trend-up { background: rgba(39,174,96,0.15); color: var(--green-light); }
+  .trend-down { background: rgba(231,76,60,0.12); color: var(--red-light); }
+  .trend-stable { background: rgba(201,168,76,0.1); color: var(--gold-light); }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="lab-header">
+  <div class="lab-badge">BIO102L &bull; Evolution Lab</div>
+  <div class="lab-title">Evolution &amp; Natural Selection</div>
+  <div class="lab-subtitle">Sexual Selection &bull; Guppy Simulation &bull; Hardy-Weinberg Equilibrium</div>
+  <div class="lab-meta">
+    <div class="lab-meta-item">&#127920; Virtual model: <span>Endler's Guppies (virtualbiologylab.org)</span></div>
+    <div class="lab-meta-item">&#9201; Est. <span>75&ndash;90 min</span></div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-bar-wrap">
+  <div class="progress-label">Progress</div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressBar"></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tab-nav">
+  <button class="tab-btn active" id="tab-btn-1" onclick="showTab(1)">
+    <span class="tab-num" id="tab-num-1">1</span> Background
+  </button>
+  <button class="tab-btn" id="tab-btn-2" onclick="showTab(2)">
+    <span class="tab-num" id="tab-num-2">2</span> Guppy Simulation
+  </button>
+  <button class="tab-btn" id="tab-btn-3" onclick="showTab(3)">
+    <span class="tab-num" id="tab-num-3">3</span> Hardy-Weinberg
+  </button>
+  <button class="tab-btn" id="tab-btn-4" onclick="showTab(4)">
+    <span class="tab-num" id="tab-num-4">4</span> Practice Problems
+  </button>
+  <button class="tab-btn" id="tab-btn-5" onclick="showTab(5)">
+    <span class="tab-num" id="tab-num-5">5</span> Investigation
+  </button>
+</div>
+
+<!-- ==================== TAB 1: BACKGROUND ==================== -->
+<div class="tab-content active" id="tab-1">
+  <div class="section-eyebrow">Tab 1 &bull; Background</div>
+  <div class="section-title">Natural Selection &amp; Sexual Selection</div>
+  <div class="section-intro">
+    Darwin recognized that selection acts on traits in two distinct ways. Natural selection favors traits that increase survival. Sexual selection favors traits that increase reproductive success &mdash; even when those same traits reduce survival. In guppies, these two forces work in direct opposition.
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Guppy System</div>
+    <div class="callout">
+      <strong>Sexual selection:</strong> Female guppies prefer males with more orange spots. Males with more spots reproduce more successfully.<br><br>
+      <strong>Natural selection:</strong> More orange spots make males more visible to predators. Spotted males are eaten at higher rates.<br><br>
+      <strong>The tension:</strong> Spot number is under opposing selective pressures &mdash; spots increase mating success but decrease survival. The outcome depends on predator pressure in the environment.
+    </div>
+
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">
+      <div style="flex:1;min-width:200px;background:rgba(230,126,34,0.1);border:1px solid rgba(230,126,34,0.3);border-radius:6px;padding:14px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange-light);margin-bottom:6px;">&#127801; Sexual Selection</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.5;">More spots &#8594; preferred by females &#8594; more offspring &#8594; spots increase in population</div>
+      </div>
+      <div style="flex:1;min-width:200px;background:rgba(231,76,60,0.1);border:1px solid rgba(231,76,60,0.3);border-radius:6px;padding:14px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red-light);margin-bottom:6px;">&#129446; Natural Selection</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.5;">More spots &#8594; more visible to predators &#8594; eaten before reproducing &#8594; spots decrease in population</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Predators in the Simulation</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;">
+      <div style="flex:1;min-width:180px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:14px;">
+        <div style="font-size:24px;margin-bottom:6px;">&#129426;</div>
+        <div style="font-size:13px;font-weight:700;color:var(--gold-light);margin-bottom:4px;">Pike</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.5;">Aggressive predator. Likelihood of attacking a male guppy increases strongly with the number of tail-spots. Very high selection pressure against conspicuous males.</div>
+      </div>
+      <div style="flex:1;min-width:180px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:14px;">
+        <div style="font-size:24px;margin-bottom:6px;">&#128013;</div>
+        <div style="font-size:13px;font-weight:700;color:var(--gold-light);margin-bottom:4px;">Rivulus</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.5;">Less aggressive predator. Attacks guppies at lower rates. Weaker selection against spotted males &mdash; some spots may persist in the population.</div>
+      </div>
+      <div style="flex:1;min-width:180px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:14px;">
+        <div style="font-size:24px;margin-bottom:6px;">&#127744;</div>
+        <div style="font-size:13px;font-weight:700;color:var(--gold-light);margin-bottom:4px;">No Predators</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.5;">Sexual selection operates freely. Spotted males are preferred by females and reproduce at higher rates. Spots increase unchecked.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>Before the simulation:</strong> Predict what will happen to average spot number under each condition. Record your predictions in the Investigation questions. Being wrong is fine &mdash; predictions are hypotheses, not answers.
+  </div>
+
+  <div class="nav-row">
+    <div></div>
+    <button class="btn btn-primary" onclick="nextTab(1)">Open Simulation &#8594;</button>
+  </div>
+</div>
+
+<!-- ==================== TAB 2: GUPPY SIMULATION ==================== -->
+<div class="tab-content" id="tab-2">
+  <div class="section-eyebrow">Tab 2 &bull; Guppy Simulation</div>
+  <div class="section-title">Endler's Guppies Model</div>
+  <div class="section-intro">
+    Run each of the four scenarios below in the external simulation, then record your observations using the results tracker here. You'll use these results to answer the Investigation questions.
+  </div>
+
+  <div class="callout" style="margin-bottom:20px;">
+    <strong>&#128279; Access the simulation:</strong> <a href="http://virtualbiologylab.org/NetWebHTML_FilesJan2016/EndlersGuppiesModel.html" target="_blank" style="color:var(--teal-light);text-decoration:underline;">virtualbiologylab.org &rarr; Endler's Guppies Model</a><br>
+    Start with default settings and run each scenario to <strong>1,000 ticks</strong>. Reset between scenarios. Click "Go" to start, "Go" again to stop.
+  </div>
+
+  <!-- Scenario Selector -->
+  <div class="scenario-grid">
+    <div class="scenario-card active" id="sc-0" onclick="selectScenario(0)">
+      <div class="scenario-icon">&#127744;</div>
+      <div class="scenario-name">No Predators</div>
+      <div class="scenario-desc">Default settings, Pike = 0, Rivulus = 0</div>
+    </div>
+    <div class="scenario-card" id="sc-1" onclick="selectScenario(1)">
+      <div class="scenario-icon">&#129426;</div>
+      <div class="scenario-name">Pike Only</div>
+      <div class="scenario-desc">Num_Pike = 10, Rivulus = 0</div>
+    </div>
+    <div class="scenario-card" id="sc-2" onclick="selectScenario(2)">
+      <div class="scenario-icon">&#128013;</div>
+      <div class="scenario-name">Rivulus Only</div>
+      <div class="scenario-desc">Pike = 0, Num_Rivulus = 10</div>
+    </div>
+    <div class="scenario-card" id="sc-3" onclick="selectScenario(3)">
+      <div class="scenario-icon">&#129426;&#128013;</div>
+      <div class="scenario-name">Both Predators</div>
+      <div class="scenario-desc">Pike = 10, Rivulus = 10</div>
+    </div>
+  </div>
+
+  <!-- Results Entry Panel -->
+  <div class="card" id="scenario-panel">
+    <div class="card-title" id="sc-panel-title">Scenario: No Predators &mdash; Record Your Results</div>
+
+    <div id="sc-panels">
+      <!-- Each scenario panel -->
+    </div>
+  </div>
+
+  <!-- Summary Table -->
+  <div class="card">
+    <div class="card-title">Results Summary Across All Scenarios</div>
+    <table class="scenario-results-table">
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>Population Change</th>
+          <th>Sex Ratio Change</th>
+          <th>Avg. Spots Change</th>
+        </tr>
+      </thead>
+      <tbody id="summary-tbody">
+        <tr><td style="color:rgba(255,255,255,0.3);" colspan="4"><em>Fill in results above to populate this summary.</em></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-nav" onclick="prevTab(2)">&#8592; Back</button>
+    <button class="btn btn-primary" onclick="nextTab(2)">Hardy-Weinberg &#8594;</button>
+  </div>
+</div>
+
+<!-- ==================== TAB 3: HARDY-WEINBERG ==================== -->
+<div class="tab-content" id="tab-3">
+  <div class="section-eyebrow">Tab 3 &bull; Hardy-Weinberg Equilibrium</div>
+  <div class="section-title">The Math Behind Population Genetics</div>
+  <div class="section-intro">
+    The Hardy-Weinberg principle predicts allele and genotype frequencies in a population that is <em>not</em> evolving. It requires five conditions. When those conditions are met, frequencies stay stable across generations &mdash; making it a useful null hypothesis for detecting evolution.
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Five Assumptions of Hardy-Weinberg Equilibrium</div>
+    <div class="assumption-list" id="assumptionList">
+      <div class="assumption-item" onclick="toggleAssumption(this)">
+        <div class="assumption-checkbox"></div>
+        <div><strong>No mutation</strong> &mdash; Allele frequencies do not change due to new mutations occurring in the gene.</div>
+      </div>
+      <div class="assumption-item" onclick="toggleAssumption(this)">
+        <div class="assumption-checkbox"></div>
+        <div><strong>Random mating</strong> &mdash; Individuals pair by chance, not by genotype or phenotype preference. No sexual selection.</div>
+      </div>
+      <div class="assumption-item" onclick="toggleAssumption(this)">
+        <div class="assumption-checkbox"></div>
+        <div><strong>No natural selection</strong> &mdash; All genotypes survive and reproduce equally. No survival or reproductive advantages.</div>
+      </div>
+      <div class="assumption-item" onclick="toggleAssumption(this)">
+        <div class="assumption-checkbox"></div>
+        <div><strong>Infinite population size</strong> &mdash; No genetic drift. Random fluctuations in allele frequency due to small sample size cannot occur.</div>
+      </div>
+      <div class="assumption-item" onclick="toggleAssumption(this)">
+        <div class="assumption-checkbox"></div>
+        <div><strong>No gene flow</strong> &mdash; No immigration or emigration. No alleles enter or leave the population.</div>
+      </div>
+    </div>
+    <div class="notice" style="margin-top:14px;">
+      <strong>How to use this:</strong> Click any assumption to mark it as <em>violated</em>. In the Investigation, you'll identify which assumption was broken based on observed changes in allele frequency.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Hardy-Weinberg Equations</div>
+    <div class="hw-equation-display">
+      <div class="hw-eq-card">
+        <div class="hw-eq-label">Allele Frequencies</div>
+        <div class="hw-eq-formula"><span class="var-p">p</span> + <span class="var-q">q</span> = <span class="var-1">1</span></div>
+        <div class="hw-eq-desc"><span style="color:var(--blue-light);">p</span> = frequency of dominant allele<br><span style="color:var(--orange-light);">q</span> = frequency of recessive allele<br>Together they must sum to 1 (100%)</div>
+      </div>
+      <div class="hw-eq-card">
+        <div class="hw-eq-label">Genotype Frequencies</div>
+        <div class="hw-eq-formula"><span class="var-p">p</span><sup>2</sup> + 2<span class="var-p">p</span><span class="var-q">q</span> + <span class="var-q">q</span><sup>2</sup> = <span class="var-1">1</span></div>
+        <div class="hw-eq-desc"><span style="color:var(--blue-light);">p&sup2;</span> = freq. of homozygous dominant (BB)<br><span style="color:var(--purple-light);">2pq</span> = freq. of heterozygous (Bb)<br><span style="color:var(--orange-light);">q&sup2;</span> = freq. of homozygous recessive (bb)</div>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>The key insight:</strong> If you know any one value (p, q, p&sup2;, 2pq, or q&sup2;), you can calculate all the others. The recessive homozygote frequency (q&sup2;) is especially useful &mdash; it's often the easiest to count directly from phenotype data.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Interactive: Fur Color Example &mdash; Parental Generation</div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:14px;">
+      In a population of mice: black fur (B) is dominant, white fur (b) is recessive. The frequency of the homozygous recessive genotype (bb) is <strong style="color:var(--gold-light);">0.25</strong>. Complete the table below, then click <strong>Check My Table</strong>.
+    </p>
+
+    <table class="hw-table">
+      <thead>
+        <tr>
+          <th>Genotype</th>
+          <th>Genotypic Frequency</th>
+          <th>Phenotype</th>
+          <th>Allele</th>
+          <th>Allele Frequency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight:700;color:var(--gold-light);">BB</td>
+          <td><input class="freq-fill-input" id="p1-BB-freq" type="text" placeholder="?"></td>
+          <td><span class="fur-badge black"><div class="fur-dot black"></div>Black</span></td>
+          <td style="font-weight:700;color:var(--blue-light);">B</td>
+          <td><input class="freq-fill-input" id="p1-B-freq" type="text" placeholder="?"></td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:var(--gold-light);">Bb</td>
+          <td><input class="freq-fill-input" id="p1-Bb-freq" type="text" placeholder="?"></td>
+          <td><span class="fur-badge black"><div class="fur-dot black"></div>Black</span></td>
+          <td style="font-weight:700;color:var(--orange-light);">b</td>
+          <td><input class="freq-fill-input" id="p1-b-freq" type="text" placeholder="?"></td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:var(--gold-light);">bb</td>
+          <td style="color:var(--gold-light);font-weight:700;">0.25 <span style="font-size:10px;color:rgba(255,255,255,0.3);">(given)</span></td>
+          <td><span class="fur-badge white"><div class="fur-dot white"></div>White</span></td>
+          <td colspan="2"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:10px;">
+      <div style="font-size:11px;color:rgba(255,255,255,0.35);margin-bottom:6px;letter-spacing:0.5px;">Allele frequency visualization</div>
+      <div class="allele-viz" id="allele-viz-1">
+        <div class="allele-seg-p" id="aviz1-p" style="width:50%;">p = ?</div>
+        <div class="allele-seg-q" id="aviz1-q" style="width:50%;">q = ?</div>
+      </div>
+    </div>
+
+    <button class="check-table-btn" onclick="checkParentalTable()">&#10003; Check My Table</button>
+    <div class="table-feedback" id="p1-feedback"></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-nav" onclick="prevTab(3)">&#8592; Back</button>
+    <button class="btn btn-primary" onclick="nextTab(3)">Practice Problems &#8594;</button>
+  </div>
+</div>
+
+<!-- ==================== TAB 4: PRACTICE PROBLEMS ==================== -->
+<div class="tab-content" id="tab-4">
+  <div class="section-eyebrow">Tab 4 &bull; Practice Problems</div>
+  <div class="section-title">Hardy-Weinberg Calculations</div>
+  <div class="section-intro">
+    Work through each problem step by step. Enter your answers in the input fields and click <strong>Check</strong> to get instant feedback. Show your work in the Investigation questions for full credit.
+  </div>
+
+  <!-- Worked Example Accordions -->
+  <div class="card">
+    <div class="card-title">&#128218; How to Approach H-W Problems &mdash; Worked Examples</div>
+
+    <div class="worked-example" id="we1">
+      <div class="we-header" onclick="toggleWE('we1')">
+        <div class="we-num">A</div>
+        <div class="we-title">Given q&sup2; &rarr; Find p and q &rarr; Find all genotype frequencies</div>
+        <div class="we-chevron">&#9660;</div>
+      </div>
+      <div class="we-body">
+        <p style="font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:12px;line-height:1.6;"><em>Problem: The frequency of the homozygous recessive genotype (bb) is 0.36. Find the frequency of the dominant allele (B).</em></p>
+        <ol class="step-list">
+          <li><span class="step-num">1</span><div>Identify what you know: <span class="math">q&sup2; = 0.36</span>. This is the frequency of the recessive homozygote (bb).</div></li>
+          <li><span class="step-num">2</span><div>Take the square root to find q: <span class="math">q = &radic;0.36 = 0.6</span></div></li>
+          <li><span class="step-num">3</span><div>Use <span class="math">p + q = 1</span> to find p: <span class="math">p = 1 &minus; 0.6 = 0.4</span></div></li>
+          <li><span class="step-num">4</span><div>The frequency of the dominant allele (B) is: <div class="answer-box">p = 0.4</div></div></li>
+          <li><span class="step-num">5</span><div>Bonus: find all genotype frequencies:<br><span class="math">p&sup2; = (0.4)&sup2; = 0.16 &nbsp;&bull;&nbsp; 2pq = 2(0.4)(0.6) = 0.48 &nbsp;&bull;&nbsp; q&sup2; = 0.36</span><br>Check: <span class="math">0.16 + 0.48 + 0.36 = 1.00 &#10003;</span></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="worked-example" id="we2">
+      <div class="we-header" onclick="toggleWE('we2')">
+        <div class="we-num">B</div>
+        <div class="we-title">Given p&sup2; &rarr; Find q&sup2;</div>
+        <div class="we-chevron">&#9660;</div>
+      </div>
+      <div class="we-body">
+        <p style="font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:12px;line-height:1.6;"><em>Problem: If the frequency of the homozygous dominant genotype (BB) is 0.49, what is the frequency of the homozygous recessive genotype (bb)?</em></p>
+        <ol class="step-list">
+          <li><span class="step-num">1</span><div>Identify what you know: <span class="math">p&sup2; = 0.49</span></div></li>
+          <li><span class="step-num">2</span><div>Find p: <span class="math">p = &radic;0.49 = 0.7</span></div></li>
+          <li><span class="step-num">3</span><div>Find q: <span class="math">q = 1 &minus; 0.7 = 0.3</span></div></li>
+          <li><span class="step-num">4</span><div>Find q&sup2;: <span class="math">q&sup2; = (0.3)&sup2; = 0.09</span></div></li>
+          <li><span class="step-num">5</span><div>The frequency of homozygous recessive (bb) is: <div class="answer-box">q&sup2; = 0.09</div></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Practice Problems -->
+  <div class="card">
+    <div class="card-title">Your Turn &mdash; Practice Problems</div>
+
+    <div class="hw-problem">
+      <div class="hw-problem-q">
+        <span class="question-num">1</span>
+        <div>If the frequency of the homozygous dominant genotype (BB) is <strong>0.49</strong>, what is the frequency of the dominant allele (B)? <span class="pts-badge">Show work below</span></div>
+      </div>
+      <div class="hw-work-area">
+        <div class="hw-work-input-row">
+          <span>p&sup2; = 0.49, so p =</span>
+          <input class="hw-inline-input" id="pr1-p" type="text" placeholder="p = ?">
+          <span>and the dominant allele frequency is</span>
+          <input class="hw-inline-input" id="pr1-ans" type="text" placeholder="answer">
+        </div>
+      </div>
+      <button class="check-btn" onclick="checkProblem(1)">&#10003; Check</button>
+      <div class="problem-feedback" id="pr1-fb"></div>
+    </div>
+
+    <div class="hw-problem">
+      <div class="hw-problem-q">
+        <span class="question-num">2</span>
+        <div>If the frequency of the homozygous recessive genotype (bb) is <strong>0.36</strong>, what is the frequency of the dominant allele (B)? <span class="pts-badge">Show work below</span></div>
+      </div>
+      <div class="hw-work-area">
+        <div class="hw-work-input-row">
+          <span>q&sup2; = 0.36, so q =</span>
+          <input class="hw-inline-input" id="pr2-q" type="text" placeholder="q = ?">
+          <span>, therefore p =</span>
+          <input class="hw-inline-input" id="pr2-ans" type="text" placeholder="p = ?">
+        </div>
+      </div>
+      <button class="check-btn" onclick="checkProblem(2)">&#10003; Check</button>
+      <div class="problem-feedback" id="pr2-fb"></div>
+    </div>
+
+    <div class="hw-problem">
+      <div class="hw-problem-q">
+        <span class="question-num">3</span>
+        <div>If the frequency of the homozygous dominant genotype (BB) is <strong>0.49</strong>, what is the frequency of the homozygous recessive genotype (bb)? <span class="pts-badge">Show work below</span></div>
+      </div>
+      <div class="hw-work-area">
+        <div class="hw-work-input-row">
+          <span>p&sup2; = 0.49 &rarr; p =</span>
+          <input class="hw-inline-input" id="pr3-p" type="text" placeholder="p = ?">
+          <span>&rarr; q =</span>
+          <input class="hw-inline-input" id="pr3-q" type="text" placeholder="q = ?">
+          <span>&rarr; q&sup2; =</span>
+          <input class="hw-inline-input" id="pr3-ans" type="text" placeholder="q&sup2; = ?">
+        </div>
+      </div>
+      <button class="check-btn" onclick="checkProblem(3)">&#10003; Check</button>
+      <div class="problem-feedback" id="pr3-fb"></div>
+    </div>
+
+    <!-- Offspring Table -->
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+      <div class="card-title">Offspring Generation Table &mdash; bb frequency = 0.41</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:14px;">
+        The offspring of the same mouse population are examined. The frequency of homozygous recessive (bb) is now <strong style="color:var(--gold-light);">0.41</strong>. Complete the table.
+      </p>
+
+      <table class="hw-table">
+        <thead>
+          <tr>
+            <th>Genotype</th>
+            <th>Genotypic Frequency</th>
+            <th>Allele</th>
+            <th>Allele Frequency</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;color:var(--gold-light);">BB</td>
+            <td><input class="freq-fill-input" id="p2-BB-freq" type="text" placeholder="?"></td>
+            <td style="font-weight:700;color:var(--blue-light);">B</td>
+            <td><input class="freq-fill-input" id="p2-B-freq" type="text" placeholder="?"></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--gold-light);">Bb</td>
+            <td><input class="freq-fill-input" id="p2-Bb-freq" type="text" placeholder="?"></td>
+            <td style="font-weight:700;color:var(--orange-light);">b</td>
+            <td><input class="freq-fill-input" id="p2-b-freq" type="text" placeholder="?"></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--gold-light);">bb</td>
+            <td style="color:var(--gold-light);font-weight:700;">0.41 <span style="font-size:10px;color:rgba(255,255,255,0.3);">(given)</span></td>
+            <td colspan="2"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:10px;">
+        <div style="font-size:11px;color:rgba(255,255,255,0.35);margin-bottom:6px;letter-spacing:0.5px;">Allele frequency visualization</div>
+        <div class="allele-viz" id="allele-viz-2">
+          <div class="allele-seg-p" id="aviz2-p" style="width:50%;">p = ?</div>
+          <div class="allele-seg-q" id="aviz2-q" style="width:50%;">q = ?</div>
+        </div>
+      </div>
+
+      <button class="check-table-btn" onclick="checkOffspringTable()">&#10003; Check My Table</button>
+      <div class="table-feedback" id="p2-feedback"></div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-nav" onclick="prevTab(4)">&#8592; Back</button>
+    <button class="btn btn-primary" onclick="nextTab(4)">Investigation &#8594;</button>
+  </div>
+</div>
+
+<!-- ==================== TAB 5: INVESTIGATION ==================== -->
+<div class="tab-content" id="tab-5">
+  <div class="section-eyebrow">Tab 5 &bull; Lab Investigation</div>
+  <div class="section-title">Investigation Questions</div>
+  <div class="section-intro">
+    Answer each question based on your simulation results and Hardy-Weinberg calculations. Use your own words. When finished, copy your responses into Canvas.
+  </div>
+
+  <!-- Section A -->
+  <div class="investigation-section">
+    <div class="inv-section-title">Section A &bull; Guppy Simulation: No Predators</div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">1</span><div>Without predation, how did the guppy population size change? How did the sex ratio change? How did the average number of spots change?</div></div>
+      <textarea class="answer-area" id="q1" placeholder="Type your observations here..." oninput="updateExport()"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">2</span><div>Explain why you observed all of the above results. What selective force(s) were acting on the population?</div></div>
+      <textarea class="answer-area" id="q2" placeholder="Type your response here..." oninput="updateExport()"></textarea>
+    </div>
+  </div>
+
+  <!-- Section B -->
+  <div class="investigation-section">
+    <div class="inv-section-title">Section B &bull; Pike Predation</div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">3</span><div>With Pike predators present (Num_Pike = 10), how did population size, sex ratio, and average spot number change compared to the no-predator condition?</div></div>
+      <textarea class="answer-area" id="q3" placeholder="Type your observations here..." oninput="updateExport()"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">4</span><div>Explain the observed results with Pike. Why did spots change in the direction they did?</div></div>
+      <textarea class="answer-area" id="q4" placeholder="Type your response here..." oninput="updateExport()"></textarea>
+    </div>
+  </div>
+
+  <!-- Section C -->
+  <div class="investigation-section">
+    <div class="inv-section-title">Section C &bull; Rivulus Predation</div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">5</span><div>With Rivulus predators present (Num_Rivulus = 10), how did population size, sex ratio, and average spot number change?</div></div>
+      <textarea class="answer-area" id="q5" placeholder="Type your observations here..." oninput="updateExport()"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">6</span><div>Explain the Rivulus results. Was there a significant difference compared to Pike predation? Why or why not?</div></div>
+      <textarea class="answer-area" id="q6" placeholder="Type your response here..." oninput="updateExport()"></textarea>
+    </div>
+  </div>
+
+  <!-- Section D -->
+  <div class="investigation-section">
+    <div class="inv-section-title">Section D &bull; Both Predators</div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">7</span><div>With both predators present (Pike = 10, Rivulus = 10), how did population size, sex ratio, and average spot number change?</div></div>
+      <textarea class="answer-area" id="q7" placeholder="Type your observations here..." oninput="updateExport()"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">8</span><div>If this simulation continued for 40 more generations with both predators, what do you predict would happen? What would eventually be the selective equilibrium, if any?</div></div>
+      <textarea class="answer-area" id="q8" placeholder="Type your response here..." oninput="updateExport()"></textarea>
+    </div>
+  </div>
+
+  <!-- Section E -->
+  <div class="investigation-section">
+    <div class="inv-section-title">Section E &bull; Hardy-Weinberg Equations</div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">9</span><div>Which Hardy-Weinberg equation relates the frequencies of the <em>alleles</em> at a gene locus? Which relates the frequencies of <em>genotypes</em>? Explain what each term in the genotype equation represents.</div></div>
+      <textarea class="answer-area" id="q9" placeholder="Type your response here..." oninput="updateExport()"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">10</span><div>What assumption about populations in Hardy-Weinberg equilibrium makes it reasonable to model individuals with separate beads (one per allele in a container) rather than keeping pairs of beads connected? Explain.</div></div>
+      <textarea class="answer-area" id="q10" placeholder="Type your response here..." oninput="updateExport()"></textarea>
+    </div>
+  </div>
+
+  <!-- Section F -->
+  <div class="investigation-section">
+    <div class="inv-section-title">Section F &bull; H-W Calculations (Show Your Work)</div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">11</span><div>If the frequency of the homozygous dominant genotype (BB) is 0.49, what is the frequency of the dominant allele? Show all steps.</div></div>
+      <textarea class="answer-area" id="q11" placeholder="Show your work: p&sup2; = 0.49, so p = ..." oninput="updateExport()"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">12</span><div>If the frequency of the homozygous recessive genotype (bb) is 0.36, what is the frequency of the dominant allele? Show all steps.</div></div>
+      <textarea class="answer-area" id="q12" placeholder="Show your work: q&sup2; = 0.36, so q = ..." oninput="updateExport()"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">13</span><div>If the frequency of the homozygous dominant genotype (BB) is 0.49, what is the frequency of the homozygous recessive genotype (bb)? Show all steps.</div></div>
+      <textarea class="answer-area" id="q13" placeholder="Show your work..." oninput="updateExport()"></textarea>
+    </div>
+  </div>
+
+  <!-- Section G -->
+  <div class="investigation-section">
+    <div class="inv-section-title">Section G &bull; Parental vs. Offspring Generation</div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">14</span><div>Compare the allele frequencies in the parental generation (bb = 0.25) to the offspring generation (bb = 0.41). Were they the same? What does this tell you?</div></div>
+      <textarea class="answer-area" id="q14" placeholder="Type your response here..." oninput="updateExport()"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">15</span><div>If the allele frequencies changed between generations, one of the Hardy-Weinberg assumptions was violated. Which assumption was most likely violated in this population? Explain your reasoning.</div></div>
+      <textarea class="answer-area" id="q15" placeholder="Type your response here..." oninput="updateExport()"></textarea>
+    </div>
+  </div>
+
+  <!-- EXPORT -->
+  <div class="export-box">
+    <div class="export-title">&#128203; Canvas Submission</div>
+    <p style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:10px;">Your responses appear below as you type. Copy and paste into your Canvas assignment.</p>
+    <textarea class="export-area" id="exportArea" readonly placeholder="Your answers will appear here as you type above..."></textarea>
+    <div class="export-btns">
+      <button class="btn btn-primary" onclick="copyExport()">&#128203; Copy to Clipboard</button>
+      <button class="btn btn-secondary" onclick="printLab()">&#128424; Print / Save as PDF</button>
+    </div>
+    <p style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:10px;">Responses are not saved automatically. Copy before closing this tab.</p>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-nav" onclick="prevTab(5)">&#8592; Back</button>
+    <div></div>
+  </div>
+</div>
+
+<script>
+  // ===== TAB NAV =====
+  const tabsVisited = new Set([1]);
+
+  function showTab(num) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + num).classList.add('active');
+    document.getElementById('tab-btn-' + num).classList.add('active');
+    tabsVisited.add(num);
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    for (let i = 1; i < num; i++) {
+      const numEl = document.getElementById('tab-num-' + i);
+      if (numEl) {
+        numEl.textContent = '\u2713';
+        document.getElementById('tab-btn-' + i).classList.add('complete');
+      }
+    }
+  }
+
+  function nextTab(n) { showTab(n + 1); }
+  function prevTab(n) { showTab(n - 1); }
+
+  function updateProgress() {
+    document.getElementById('progressBar').style.width = Math.min((tabsVisited.size / 5) * 100, 100) + '%';
+  }
+
+  // ===== ASSUMPTIONS =====
+  function toggleAssumption(el) {
+    el.classList.toggle('selected');
+    const checkbox = el.querySelector('.assumption-checkbox');
+    checkbox.textContent = el.classList.contains('selected') ? '\u2716' : '';
+  }
+
+  // ===== WORKED EXAMPLES =====
+  function toggleWE(id) {
+    document.getElementById(id).classList.toggle('open');
+  }
+
+  // ===== SCENARIO PANELS =====
+  const scenarios = [
+    { name: 'No Predators', icon: '\u2600\ufe0f', settings: 'Pike = 0, Rivulus = 0' },
+    { name: 'Pike Only', icon: '\ud83e\udd96', settings: 'Num_Pike = 10, Rivulus = 0' },
+    { name: 'Rivulus Only', icon: '\ud83d\udc0d', settings: 'Pike = 0, Num_Rivulus = 10' },
+    { name: 'Both Predators', icon: '\ud83e\udd96\ud83d\udc0d', settings: 'Pike = 10, Rivulus = 10' },
+  ];
+
+  const scenarioData = [
+    { pop: '', sex: '', spots: '' },
+    { pop: '', sex: '', spots: '' },
+    { pop: '', sex: '', spots: '' },
+    { pop: '', sex: '', spots: '' },
+  ];
+
+  let currentScenario = 0;
+
+  function buildScenarioPanels() {
+    const container = document.getElementById('sc-panels');
+    scenarios.forEach((sc, idx) => {
+      const div = document.createElement('div');
+      div.id = 'sc-panel-' + idx;
+      div.style.display = idx === 0 ? 'block' : 'none';
+      div.innerHTML = `
+        <p style="font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:14px;"><strong>Settings:</strong> ${sc.settings} &mdash; Run to 1,000 ticks, then record below.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(255,255,255,0.7);">
+            <label style="min-width:160px;">Population size change:</label>
+            <select id="sc${idx}-pop" onchange="updateSummary()" style="background:var(--navy-light);border:1px solid var(--border);color:var(--white);padding:6px 10px;border-radius:4px;font-family:'Inter',sans-serif;font-size:12px;outline:none;flex:1;">
+              <option value="">-- Select --</option>
+              <option value="increased">Increased</option>
+              <option value="decreased">Decreased</option>
+              <option value="stable">Stayed stable</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(255,255,255,0.7);">
+            <label style="min-width:160px;">Sex ratio change:</label>
+            <select id="sc${idx}-sex" onchange="updateSummary()" style="background:var(--navy-light);border:1px solid var(--border);color:var(--white);padding:6px 10px;border-radius:4px;font-family:'Inter',sans-serif;font-size:12px;outline:none;flex:1;">
+              <option value="">-- Select --</option>
+              <option value="more females">More females relative to males</option>
+              <option value="more males">More males relative to females</option>
+              <option value="stable">Stayed roughly equal</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(255,255,255,0.7);">
+            <label style="min-width:160px;">Avg. spots change:</label>
+            <select id="sc${idx}-spots" onchange="updateSummary()" style="background:var(--navy-light);border:1px solid var(--border);color:var(--white);padding:6px 10px;border-radius:4px;font-family:'Inter',sans-serif;font-size:12px;outline:none;flex:1;">
+              <option value="">-- Select --</option>
+              <option value="increased">Increased (more spots)</option>
+              <option value="decreased">Decreased (fewer spots)</option>
+              <option value="stable">Stayed about the same</option>
+            </select>
+          </div>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function selectScenario(idx) {
+    document.querySelectorAll('.scenario-card').forEach((c, i) => {
+      c.classList.toggle('active', i === idx);
+    });
+    document.querySelectorAll('[id^="sc-panel-"]').forEach((p, i) => {
+      p.style.display = i === idx ? 'block' : 'none';
+    });
+    document.getElementById('sc-panel-title').textContent = 'Scenario: ' + scenarios[idx].name + ' \u2014 Record Your Results';
+    currentScenario = idx;
+  }
+
+  function updateSummary() {
+    const tbody = document.getElementById('summary-tbody');
+    const rows = scenarios.map((sc, idx) => {
+      const pop = document.getElementById('sc' + idx + '-pop')?.value;
+      const sex = document.getElementById('sc' + idx + '-sex')?.value;
+      const spots = document.getElementById('sc' + idx + '-spots')?.value;
+      if (!pop && !sex && !spots) return null;
+      const chipClass = v => v === 'increased' || v === 'more males' ? 'trend-up' : v === 'decreased' || v === 'more females' ? 'trend-down' : v ? 'trend-stable' : '';
+      const chipText = v => v || '<span style="color:rgba(255,255,255,0.2);">not recorded</span>';
+      return `<tr>
+        <td style="font-weight:600;color:var(--gold-light);">${sc.icon} ${sc.name}</td>
+        <td>${pop ? '<span class="trend-chip ' + chipClass(pop) + '">' + pop + '</span>' : '<span style="color:rgba(255,255,255,0.2);">not recorded</span>'}</td>
+        <td>${sex ? '<span class="trend-chip trend-stable">' + sex + '</span>' : '<span style="color:rgba(255,255,255,0.2);">not recorded</span>'}</td>
+        <td>${spots ? '<span class="trend-chip ' + (spots === 'increased' ? 'trend-up' : spots === 'decreased' ? 'trend-down' : 'trend-stable') + '">' + spots + '</span>' : '<span style="color:rgba(255,255,255,0.2);">not recorded</span>'}</td>
+      </tr>`;
+    }).filter(Boolean);
+
+    if (rows.length === 0) {
+      tbody.innerHTML = '<tr><td style="color:rgba(255,255,255,0.3);" colspan="4"><em>Fill in results above to populate this summary.</em></td></tr>';
+    } else {
+      tbody.innerHTML = rows.join('');
+    }
+  }
+
+  // ===== HW TABLE CHECKS =====
+  function approxEqual(a, b, tol) {
+    return Math.abs(parseFloat(a) - b) <= tol;
+  }
+
+  function checkParentalTable() {
+    // q^2 = 0.25, q = 0.5, p = 0.5, p^2 = 0.25, 2pq = 0.50
+    const expected = { BB: 0.25, Bb: 0.50, B: 0.5, b: 0.5 };
+    const ids = ['p1-BB-freq','p1-Bb-freq','p1-B-freq','p1-b-freq'];
+    const vals = { 'p1-BB-freq': expected.BB, 'p1-Bb-freq': expected.Bb, 'p1-B-freq': expected.B, 'p1-b-freq': expected.b };
+    let allCorrect = true;
+    ids.forEach(id => {
+      const input = document.getElementById(id);
+      const val = parseFloat(input.value);
+      if (approxEqual(val, vals[id], 0.02)) {
+        input.classList.remove('incorrect');
+        input.classList.add('correct');
+      } else {
+        input.classList.remove('correct');
+        input.classList.add('incorrect');
+        allCorrect = false;
+      }
+    });
+    const fb = document.getElementById('p1-feedback');
+    if (allCorrect) {
+      fb.innerHTML = '<span style="color:var(--green-light);">&#10003; All values correct! p = 0.5, q = 0.5, p&sup2; = 0.25, 2pq = 0.50</span>';
+      document.getElementById('aviz1-p').style.width = '50%';
+      document.getElementById('aviz1-p').textContent = 'p = 0.5 (B)';
+      document.getElementById('aviz1-q').style.width = '50%';
+      document.getElementById('aviz1-q').textContent = 'q = 0.5 (b)';
+    } else {
+      fb.innerHTML = '<span style="color:var(--red-light);">Some values are incorrect. Hint: start with q&sup2; = 0.25 &rarr; q = &radic;0.25 &rarr; p = 1&minus;q &rarr; p&sup2; = p&times;p &rarr; 2pq = 2&times;p&times;q</span>';
+    }
+  }
+
+  function checkOffspringTable() {
+    // q^2 = 0.41, q = sqrt(0.41) ≈ 0.6403, p ≈ 0.3597, p^2 ≈ 0.1294, 2pq ≈ 0.4606
+    const q = Math.sqrt(0.41);
+    const p = 1 - q;
+    const expected = { BB: parseFloat((p*p).toFixed(2)), Bb: parseFloat((2*p*q).toFixed(2)), B: parseFloat(p.toFixed(2)), b: parseFloat(q.toFixed(2)) };
+    const ids = ['p2-BB-freq','p2-Bb-freq','p2-B-freq','p2-b-freq'];
+    const vals = { 'p2-BB-freq': expected.BB, 'p2-Bb-freq': expected.Bb, 'p2-B-freq': expected.B, 'p2-b-freq': expected.b };
+    let allCorrect = true;
+    ids.forEach(id => {
+      const input = document.getElementById(id);
+      const val = parseFloat(input.value);
+      if (approxEqual(val, vals[id], 0.03)) {
+        input.classList.remove('incorrect');
+        input.classList.add('correct');
+      } else {
+        input.classList.remove('correct');
+        input.classList.add('incorrect');
+        allCorrect = false;
+      }
+    });
+    const fb = document.getElementById('p2-feedback');
+    const pPct = Math.round(p * 100);
+    const qPct = 100 - pPct;
+    if (allCorrect) {
+      fb.innerHTML = '<span style="color:var(--green-light);">&#10003; Correct! q = &radic;0.41 &asymp; ' + q.toFixed(2) + ', p &asymp; ' + p.toFixed(2) + '</span>';
+      document.getElementById('aviz2-p').style.width = pPct + '%';
+      document.getElementById('aviz2-p').textContent = 'p \u2248 ' + p.toFixed(2) + ' (B)';
+      document.getElementById('aviz2-q').style.width = qPct + '%';
+      document.getElementById('aviz2-q').textContent = 'q \u2248 ' + q.toFixed(2) + ' (b)';
+    } else {
+      fb.innerHTML = '<span style="color:var(--red-light);">Not quite. Try: q = &radic;0.41 &asymp; 0.64, p = 1&minus;q &asymp; 0.36, p&sup2; &asymp; 0.13, 2pq &asymp; 0.46</span>';
+    }
+  }
+
+  // ===== PRACTICE PROBLEM CHECKS =====
+  function checkProblem(num) {
+    if (num === 1) {
+      // p^2 = 0.49, p = 0.7
+      const p = parseFloat(document.getElementById('pr1-p').value);
+      const ans = parseFloat(document.getElementById('pr1-ans').value);
+      const pOk = approxEqual(p, 0.7, 0.02);
+      const ansOk = approxEqual(ans, 0.7, 0.02);
+      document.getElementById('pr1-p').className = 'hw-inline-input ' + (pOk ? 'correct' : 'wrong');
+      document.getElementById('pr1-ans').className = 'hw-inline-input ' + (ansOk ? 'correct' : 'wrong');
+      const fb = document.getElementById('pr1-fb');
+      if (pOk && ansOk) {
+        fb.innerHTML = '<span style="color:var(--green-light);">&#10003; Correct! p&sup2; = 0.49 &rarr; p = &radic;0.49 = 0.7. The dominant allele (B) has frequency 0.7.</span>';
+        fb.className = 'problem-feedback correct';
+      } else {
+        fb.innerHTML = '<span>Hint: p&sup2; = 0.49 &rarr; take the square root &rarr; p = 0.7</span>';
+        fb.className = 'problem-feedback wrong';
+      }
+    }
+    if (num === 2) {
+      // q^2 = 0.36, q = 0.6, p = 0.4
+      const q = parseFloat(document.getElementById('pr2-q').value);
+      const ans = parseFloat(document.getElementById('pr2-ans').value);
+      const qOk = approxEqual(q, 0.6, 0.02);
+      const ansOk = approxEqual(ans, 0.4, 0.02);
+      document.getElementById('pr2-q').className = 'hw-inline-input ' + (qOk ? 'correct' : 'wrong');
+      document.getElementById('pr2-ans').className = 'hw-inline-input ' + (ansOk ? 'correct' : 'wrong');
+      const fb = document.getElementById('pr2-fb');
+      if (qOk && ansOk) {
+        fb.innerHTML = '<span style="color:var(--green-light);">&#10003; Correct! q&sup2; = 0.36 &rarr; q = 0.6 &rarr; p = 1&minus;0.6 = 0.4</span>';
+        fb.className = 'problem-feedback correct';
+      } else {
+        fb.innerHTML = '<span>Hint: q&sup2; = 0.36 &rarr; q = &radic;0.36 = 0.6 &rarr; p = 1&minus;q</span>';
+        fb.className = 'problem-feedback wrong';
+      }
+    }
+    if (num === 3) {
+      // p^2 = 0.49, p = 0.7, q = 0.3, q^2 = 0.09
+      const p = parseFloat(document.getElementById('pr3-p').value);
+      const q = parseFloat(document.getElementById('pr3-q').value);
+      const ans = parseFloat(document.getElementById('pr3-ans').value);
+      const pOk = approxEqual(p, 0.7, 0.02);
+      const qOk = approxEqual(q, 0.3, 0.02);
+      const ansOk = approxEqual(ans, 0.09, 0.02);
+      document.getElementById('pr3-p').className = 'hw-inline-input ' + (pOk ? 'correct' : 'wrong');
+      document.getElementById('pr3-q').className = 'hw-inline-input ' + (qOk ? 'correct' : 'wrong');
+      document.getElementById('pr3-ans').className = 'hw-inline-input ' + (ansOk ? 'correct' : 'wrong');
+      const fb = document.getElementById('pr3-fb');
+      if (pOk && qOk && ansOk) {
+        fb.innerHTML = '<span style="color:var(--green-light);">&#10003; Correct! p = 0.7 &rarr; q = 0.3 &rarr; q&sup2; = 0.09</span>';
+        fb.className = 'problem-feedback correct';
+      } else {
+        fb.innerHTML = '<span>Hint: p&sup2; = 0.49 &rarr; p = 0.7 &rarr; q = 1&minus;0.7 = 0.3 &rarr; q&sup2; = (0.3)&sup2; = 0.09</span>';
+        fb.className = 'problem-feedback wrong';
+      }
+    }
+  }
+
+  // ===== EXPORT =====
+  const questions = [
+    { id: 'q1', label: 'Q1: No Predators - Observations' },
+    { id: 'q2', label: 'Q2: No Predators - Explanation' },
+    { id: 'q3', label: 'Q3: Pike Predation - Observations' },
+    { id: 'q4', label: 'Q4: Pike Predation - Explanation' },
+    { id: 'q5', label: 'Q5: Rivulus Predation - Observations' },
+    { id: 'q6', label: 'Q6: Rivulus vs Pike Comparison' },
+    { id: 'q7', label: 'Q7: Both Predators - Observations' },
+    { id: 'q8', label: 'Q8: Prediction - 40 More Generations' },
+    { id: 'q9', label: 'Q9: H-W Equations Explained' },
+    { id: 'q10', label: 'Q10: Bead Model Assumption' },
+    { id: 'q11', label: 'Q11: Calculation - BB = 0.49, find p' },
+    { id: 'q12', label: 'Q12: Calculation - bb = 0.36, find p' },
+    { id: 'q13', label: 'Q13: Calculation - BB = 0.49, find q&sup2;' },
+    { id: 'q14', label: 'Q14: Parental vs Offspring Frequencies' },
+    { id: 'q15', label: 'Q15: Which H-W Assumption Was Violated?' },
+  ];
+
+  function updateExport() {
+    const header = 'BIO102L \u2014 Evolution & Natural Selection\nLab Investigation Responses\n' + '='.repeat(50) + '\n\n';
+    const body = questions.map(q => {
+      const val = document.getElementById(q.id)?.value?.trim() || '(no response)';
+      return q.label + '\n' + '-'.repeat(30) + '\n' + val;
+    }).join('\n\n');
+    document.getElementById('exportArea').value = header + body;
+  }
+
+  function copyExport() {
+    updateExport();
+    const area = document.getElementById('exportArea');
+    area.select();
+    area.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(area.value).then(() => {
+      const btn = event.target;
+      const orig = btn.textContent;
+      btn.textContent = '\u2713 Copied!';
+      setTimeout(() => btn.textContent = orig, 2000);
+    }).catch(() => { area.select(); document.execCommand('copy'); });
+  }
+
+  function printLab() {
+    updateExport();
+    const content = document.getElementById('exportArea').value;
+    const win = window.open('', '_blank');
+    win.document.write(`<!DOCTYPE html><html><head><title>BIO102L Evolution Lab</title>
+    <style>body{font-family:Georgia,serif;max-width:700px;margin:40px auto;color:#222;line-height:1.7;}h1{font-size:22px;border-bottom:2px solid #333;padding-bottom:8px;}pre{white-space:pre-wrap;font-family:Georgia,serif;font-size:14px;}</style>
+    </head><body><h1>BIO102L \u2014 Evolution &amp; Natural Selection</h1><pre>${content.replace(/</g,'&lt;')}</pre></body></html>`);
+    win.document.close();
+    win.print();
+  }
+
+  // ===== INIT =====
+  buildScenarioPanels();
+  updateExport();
+</script>
+
+</body>
+</html>
